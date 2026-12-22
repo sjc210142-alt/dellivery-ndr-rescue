@@ -1,0 +1,45 @@
+name: Verify NDR Rescue
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deployment dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Unit, API and failure regression suite
+        run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check frontend scripts
+        run: |
+          node --check static/app.js
+          node --check static/chat.js
+      - name: Verify source compiles
+        run: python -m compileall -q rescue run.py wsgi.py scripts
+      - name: Container build
+        run: docker build -t ndr-rescue-ci .
+  live-contract:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fresh sandbox tenant and idempotent write
+        run: python scripts/live_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-contract-report
+          path: live-contract-report.json

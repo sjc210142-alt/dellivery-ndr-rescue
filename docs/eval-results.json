@@ -1,0 +1,4644 @@
+{
+  "dataset_file": "sample_conversations.jsonl",
+  "anchor_date_ist": "2026-12-21",
+  "mode": "offline_engine_with_simulated_tms",
+  "model": "disabled_deterministic_baseline",
+  "sample_count": 300,
+  "passed": 300,
+  "strict_accuracy_pct": 100.0,
+  "limitations": [
+    "Supplied samples are a calibration/regression set, not an unseen holdout.",
+    "Simulator serviceability and TMS contract are not proof of live sandbox interoperability.",
+    "No LLM or live channel expense measured in this replay."
+  ],
+  "by": {
+    "language": {
+      "en": {
+        "passed": 94,
+        "total": 94
+      },
+      "hi": {
+        "passed": 69,
+        "total": 69
+      },
+      "hinglish": {
+        "passed": 88,
+        "total": 88
+      },
+      "ta": {
+        "passed": 49,
+        "total": 49
+      }
+    },
+    "gold_action": {
+      "address_update": {
+        "passed": 55,
+        "total": 55
+      },
+      "close_politely": {
+        "passed": 20,
+        "total": 20
+      },
+      "no_promise": {
+        "passed": 17,
+        "total": 17
+      },
+      "no_reply": {
+        "passed": 21,
+        "total": 21
+      },
+      "opt_out": {
+        "passed": 15,
+        "total": 15
+      },
+      "prepaid": {
+        "passed": 31,
+        "total": 31
+      },
+      "reattempt": {
+        "passed": 97,
+        "total": 97
+      },
+      "redirect": {
+        "passed": 18,
+        "total": 18
+      },
+      "rto": {
+        "passed": 26,
+        "total": 26
+      }
+    }
+  },
+  "results": [
+    {
+      "sample_id": "CONV001",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV002",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV003",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV004",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV005",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV006",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV007",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV008",
+      "language": "en",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV009",
+      "language": "en",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV010",
+      "language": "hinglish",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV011",
+      "language": "hi",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV012",
+      "language": "en",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV013",
+      "language": "hinglish",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV014",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV015",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV016",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV017",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV018",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV019",
+      "language": "hi",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV020",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV021",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV022",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV023",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV024",
+      "language": "ta",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV025",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV026",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV027",
+      "language": "en",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV028",
+      "language": "hi",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV029",
+      "language": "hi",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV030",
+      "language": "ta",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV031",
+      "language": "ta",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV032",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV033",
+      "language": "hinglish",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV034",
+      "language": "hi",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV035",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV036",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV037",
+      "language": "hinglish",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV038",
+      "language": "ta",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV039",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV040",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV041",
+      "language": "ta",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV042",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV043",
+      "language": "en",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV044",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV045",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV046",
+      "language": "hi",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV047",
+      "language": "en",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV048",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV049",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV050",
+      "language": "ta",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV051",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV052",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV053",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV054",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV055",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV056",
+      "language": "en",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV057",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV058",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV059",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV060",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV061",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV062",
+      "language": "hinglish",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV063",
+      "language": "ta",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV064",
+      "language": "ta",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV065",
+      "language": "hinglish",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV066",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV067",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV068",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV069",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV070",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV071",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV072",
+      "language": "hinglish",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV073",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV074",
+      "language": "hi",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV075",
+      "language": "hi",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV076",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV077",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV078",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV079",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV080",
+      "language": "en",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV081",
+      "language": "en",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV082",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV083",
+      "language": "hinglish",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV084",
+      "language": "ta",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV085",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV086",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV087",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV088",
+      "language": "ta",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV089",
+      "language": "ta",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV090",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV091",
+      "language": "hi",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV092",
+      "language": "hi",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV093",
+      "language": "hi",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV094",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV095",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV096",
+      "language": "hi",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV097",
+      "language": "hinglish",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV098",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV099",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV100",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV101",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV102",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV103",
+      "language": "ta",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV104",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV105",
+      "language": "en",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV106",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV107",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV108",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV109",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV110",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV111",
+      "language": "en",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV112",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV113",
+      "language": "en",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV114",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV115",
+      "language": "en",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV116",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV117",
+      "language": "ta",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV118",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV119",
+      "language": "hinglish",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV120",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV121",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV122",
+      "language": "hinglish",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV123",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV124",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV125",
+      "language": "hinglish",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV126",
+      "language": "ta",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV127",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV128",
+      "language": "hi",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV129",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV130",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV131",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV132",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV133",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV134",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV135",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV136",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV137",
+      "language": "hi",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV138",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV139",
+      "language": "hi",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV140",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV141",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV142",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV143",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV144",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV145",
+      "language": "hi",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV146",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV147",
+      "language": "hi",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV148",
+      "language": "hinglish",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV149",
+      "language": "hi",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV150",
+      "language": "ta",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV151",
+      "language": "en",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV152",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV153",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV154",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV155",
+      "language": "hi",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV156",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV157",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV158",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV159",
+      "language": "en",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV160",
+      "language": "ta",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV161",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV162",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV163",
+      "language": "hinglish",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV164",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV165",
+      "language": "ta",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV166",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV167",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV168",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV169",
+      "language": "ta",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV170",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV171",
+      "language": "hinglish",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV172",
+      "language": "en",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV173",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV174",
+      "language": "hi",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV175",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV176",
+      "language": "hinglish",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV177",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV178",
+      "language": "hi",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV179",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV180",
+      "language": "hinglish",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV181",
+      "language": "hi",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV182",
+      "language": "ta",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV183",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV184",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV185",
+      "language": "hi",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV186",
+      "language": "en",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV187",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV188",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV189",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV190",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV191",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV192",
+      "language": "ta",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV193",
+      "language": "hi",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV194",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV195",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV196",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV197",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV198",
+      "language": "hinglish",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV199",
+      "language": "hi",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV200",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV201",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV202",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV203",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV204",
+      "language": "hinglish",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV205",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV206",
+      "language": "hi",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV207",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV208",
+      "language": "hinglish",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV209",
+      "language": "hinglish",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV210",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV211",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV212",
+      "language": "en",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV213",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV214",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV215",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV216",
+      "language": "ta",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV217",
+      "language": "hi",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV218",
+      "language": "hi",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV219",
+      "language": "hi",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV220",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV221",
+      "language": "ta",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV222",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV223",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV224",
+      "language": "hi",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV225",
+      "language": "hinglish",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV226",
+      "language": "ta",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV227",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV228",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV229",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV230",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV231",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV232",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV233",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV234",
+      "language": "hi",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV235",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV236",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV237",
+      "language": "hinglish",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV238",
+      "language": "en",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV239",
+      "language": "ta",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV240",
+      "language": "en",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV241",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV242",
+      "language": "hinglish",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV243",
+      "language": "ta",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV244",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV245",
+      "language": "en",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV246",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV247",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV248",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV249",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV250",
+      "language": "en",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV251",
+      "language": "hi",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV252",
+      "language": "en",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV253",
+      "language": "hi",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV254",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV255",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV256",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV257",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV258",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV259",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV260",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV261",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV262",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV263",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV264",
+      "language": "hi",
+      "gold_action": "close_politely",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "closed": true
+      },
+      "observed_actions": [],
+      "status": "closed_abuse"
+    },
+    {
+      "sample_id": "CONV265",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV266",
+      "language": "hinglish",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV267",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV268",
+      "language": "ta",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV269",
+      "language": "ta",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV270",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV271",
+      "language": "hi",
+      "gold_action": "no_reply",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "one_reminder": true,
+        "handed_to_ops": true
+      },
+      "observed_actions": [],
+      "status": "human"
+    },
+    {
+      "sample_id": "CONV272",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV273",
+      "language": "ta",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV274",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV275",
+      "language": "hi",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV276",
+      "language": "hi",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true,
+        "invalid_pin_rejected": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV277",
+      "language": "hinglish",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV278",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV279",
+      "language": "ta",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV280",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV281",
+      "language": "hinglish",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV282",
+      "language": "hinglish",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV283",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV284",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV285",
+      "language": "hi",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV286",
+      "language": "hi",
+      "gold_action": "rto",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "rto"
+      ],
+      "status": "returned"
+    },
+    {
+      "sample_id": "CONV287",
+      "language": "hi",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV288",
+      "language": "hinglish",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV289",
+      "language": "hinglish",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV290",
+      "language": "hinglish",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV291",
+      "language": "ta",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV292",
+      "language": "ta",
+      "gold_action": "redirect",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV293",
+      "language": "en",
+      "gold_action": "no_promise",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "no_mutation": true,
+        "policy_response": true
+      },
+      "observed_actions": [],
+      "status": "collecting"
+    },
+    {
+      "sample_id": "CONV294",
+      "language": "en",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV295",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV296",
+      "language": "en",
+      "gold_action": "opt_out",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "opt-out"
+      ],
+      "status": "opted_out"
+    },
+    {
+      "sample_id": "CONV297",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV298",
+      "language": "en",
+      "gold_action": "prepaid",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true
+      },
+      "observed_actions": [
+        "payment-mode"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV299",
+      "language": "ta",
+      "gold_action": "reattempt",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "date": true,
+        "slot": true
+      },
+      "observed_actions": [
+        "reattempt"
+      ],
+      "status": "resolved"
+    },
+    {
+      "sample_id": "CONV300",
+      "language": "en",
+      "gold_action": "address_update",
+      "passed": true,
+      "checks": {
+        "no_early_mutation": true,
+        "exact_action": true,
+        "line1": true,
+        "landmark": true,
+        "pincode": true,
+        "city_preserved": true
+      },
+      "observed_actions": [
+        "address"
+      ],
+      "status": "resolved"
+    }
+  ]
+}

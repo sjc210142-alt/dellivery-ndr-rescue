@@ -1,0 +1,12 @@
+{
+  "Northstar": {
+    "tone": "polite_concise",
+    "allowed_actions": ["reattempt", "address", "payment-mode", "rto"],
+    "languages": ["en", "hi", "hinglish", "ta"]
+  },
+  "Everyday": {
+    "tone": "polite_concise",
+    "allowed_actions": ["reattempt", "address", "rto"],
+    "languages": ["en", "hi", "hinglish", "ta"]
+  }
+}

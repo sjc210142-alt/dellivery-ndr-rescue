@@ -78,4 +78,4 @@ dispatch is disabled. Never run two live instances from the same ledger snapshot
 - Eval keys are deliberately memory-only; pending eval work requires key rebind after restart.
 - One process/replica only. No horizontal scaling or multi-brand authorization isolation is claimed.
 - Date windows use IST. Slot hours and holiday calendars beyond Sundays are not specified; do not invent them.
-- Upstream response envelopes/idempotency retention must pass the live contract test before submission.
+- The core live contract passed on 22 December 2026; see [verification evidence](verification.md). Rerun it before submission. The probe verifies immediate same-key replay, not the provider's long-term idempotency retention window.

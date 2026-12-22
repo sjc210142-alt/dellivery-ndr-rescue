@@ -1,0 +1,18 @@
+services:
+  rescue:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      APP_MODE: ${APP_MODE:-demo}
+      OPS_TOKEN: ${OPS_TOKEN:?Set OPS_TOKEN before starting Docker}
+      TMS_API_KEY: ${TMS_API_KEY:-}
+      ENABLE_EVAL: ${ENABLE_EVAL:-false}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      DB_PATH: /var/data/rescue.sqlite3
+    volumes:
+      - rescue-data:/var/data
+    restart: unless-stopped
+volumes:
+  rescue-data:

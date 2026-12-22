@@ -1,0 +1,27 @@
+# This blueprint uses a PAID service and persistent disk. Review price before creating.
+services:
+  - type: web
+    name: dellivery-ndr-rescue
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    numInstances: 1
+    disk:
+      name: rescue-ledger
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_MODE
+        value: sandbox
+      - key: DB_PATH
+        value: /var/data/rescue.sqlite3
+      - key: OPS_TOKEN
+        generateValue: true
+      - key: TMS_API_KEY
+        sync: false
+      - key: ENABLE_EVAL
+        value: "true"
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false

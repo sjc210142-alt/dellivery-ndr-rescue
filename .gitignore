@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/
+pilot-pack/
+*.zip
+.coverage
+eval-results-private.json

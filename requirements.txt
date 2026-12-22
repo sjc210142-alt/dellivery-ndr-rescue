@@ -1,0 +1,4 @@
+# Local demo and tests use only Python's standard library.
+# Deployment server; verified published version, installation validated by CI.
+gunicorn==27.0.1
+packaging==25.0

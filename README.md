@@ -2,7 +2,7 @@
 
 A bounded delivery-recovery pilot: paginated TMS ingestion, multilingual customer chat, explicit confirmation, durable idempotent write-backs, and a live ops console.
 
-**Status:** implementation and offline evaluation completed; public deployment and live sandbox interoperability require verification. The default demo uses synthetic shipments and a simulated TMS. No claim of live customer recovery is made.
+**Status:** public source published; regression suite, Docker build, live sandbox contract probe and local browser demo verified on 22 December 2026. Public hosting remains pending. The default demo uses synthetic shipments and a simulated TMS. No claim of live customer recovery is made. See [verification evidence](docs/verification.md).
 
 ## Run in one command
 
@@ -46,7 +46,7 @@ The harness runs the actual engine against a local simulated TMS, then compares 
 
 Current supplied-set result: **300/300 (100%)**. English 94/94, Hinglish 88/88, Hindi 69/69, Tamil 49/49. See [machine-readable results](docs/eval-results.json) and [evaluation notes](docs/evaluation.md). These samples were inspected while developing the parser; this is a **calibration/regression score, not unseen accuracy**. The LLM is disabled in this replay. Do not extrapolate to real customer language coverage.
 
-The **62 passing regression tests** cover lost success responses, process restart and key replay, concurrent confirmations, throttling, pagination loops, permanent write rejection, human takeover, STOP, invalid dates and unsafe promises. Frontend JavaScript syntax and Python compilation checks also pass. Visual QA used a clearly labelled read-only browser fixture because this workspace blocks local socket access; a live browser-to-server session remains to be checked outside that restriction.
+The **62 passing regression tests** cover lost success responses, process restart and key replay, concurrent confirmations, throttling, pagination loops, permanent write rejection, human takeover, STOP, invalid dates and unsafe promises. Frontend JavaScript syntax, Python compilation and the Docker build also pass in GitHub Actions. Live browser-to-server checks verified confirmed rescheduling, a single accepted write, queue filtering, human takeover and Tamil STOP acknowledgement with an accepted opt-out write.
 
 ## Exact evaluator hooks
 

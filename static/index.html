@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dellivery · Rescue desk</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<div class="shell">
+ <aside class="sidebar">
+  <a class="brand" href="/" aria-label="Dellivery Rescue home"><span class="brand-icon">d</span><span>dellivery<span class="brand-sub">RESCUE DESK</span></span></a>
+  <div class="workspace-label">OPERATIONS</div>
+  <button class="nav-item active" id="nav-queue"><span>▦</span> Recovery queue <span class="nav-count" id="queue-count">0</span></button>
+  <button class="nav-item" id="nav-human"><span>◎</span> Needs a human</button>
+  <button class="nav-item" id="nav-pending"><span>◷</span> Pending writes</button>
+  <div class="sidebar-note"><div class="tiny-label">THE PILOT RULE</div><p>Confirm the change.<br>Verify the write.<br>Then tell the customer.</p></div>
+  <div class="sidebar-footer"><span class="avatar">OP</span><span>Operations workspace<small id="mode-sidebar">Connecting…</small></span></div>
+ </aside>
+ <main>
+  <header class="topbar"><div class="breadcrumb">Operations <span>/</span> Delivery recovery</div><div class="connection"><i id="live-dot"></i><span id="connection">Connecting</span><button class="icon-button" id="refresh" title="Refresh queue" aria-label="Refresh queue">↻</button></div></header>
+  <section class="page-heading"><div><div class="eyebrow">EVERY SECOND ATTEMPT STARTS HERE</div><h1>Recover the delivery.</h1><p>One queue for customer conversations, confirmed actions, and exceptions.</p></div><button class="primary" id="sync">Sync NDR events</button></section>
+  <div id="mode-banner" class="mode-banner" role="status">Connecting to the recovery service…</div>
+  <div id="error" class="error-banner hidden" role="alert"></div>
+  <section class="metrics" aria-label="Pilot metrics">
+   <article class="metric"><div>Contacted <span class="metric-icon">◌</span></div><strong id="m-contacted">—</strong><small id="m-replied">Messages enqueued in chat</small></article>
+   <article class="metric"><div>Resolved <span class="metric-icon">✓</span></div><strong id="m-resolved">—</strong><small>Outcomes accepted by the TMS</small></article>
+   <article class="metric featured"><div>Scheduled rescues <span class="metric-icon">↗</span></div><strong id="m-rescued">—</strong><small id="m-rate">Not yet verified deliveries</small></article>
+   <article class="metric"><div>Avg. time to resolve <span class="metric-icon">◷</span></div><strong id="m-time">—</strong><small id="m-cost">Cost tracking not configured</small></article>
+  </section>
+  <section class="work-area">
+   <div class="queue panel">
+    <div class="panel-heading"><h2>Recovery queue <span class="muted" id="row-count"></span></h2><span class="subtle-label">LIVE · 5s</span></div>
+    <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search shipment or brand" aria-label="Search shipment or brand"></label><div class="filter-row"><select id="status" aria-label="Filter by status"><option value="">All statuses</option><option value="collecting">Awaiting reply</option><option value="confirming">Awaiting confirmation</option><option value="applying">Write pending</option><option value="human">Human takeover</option><option value="resolved">Resolved</option><option value="returned">Return confirmed</option><option value="opted_out">Opted out</option><option value="closed_abuse">Closed · abuse</option></select><select id="language" aria-label="Filter by language"><option value="">All languages</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select></div></div>
+    <div class="queue-columns"><span>SHIPMENT / REASON</span><span>STATUS</span></div><div id="rows" class="queue-rows"><div class="empty">Loading shipments…</div></div>
+    <div class="queue-footer"><span id="queue-summary">Waiting for events</span><span class="subtle-label">PII REDACTED</span></div>
+   </div>
+   <section class="detail panel" aria-label="Shipment details">
+    <div id="detail-empty" class="empty detail-empty"><span class="empty-icon">◎</span><h2>A clear next step for every shipment.</h2><p>Select a shipment to review the conversation and write-back trail.</p></div>
+    <div id="detail-content" class="hidden">
+     <div class="detail-heading"><div><div class="eyebrow" id="d-brand"></div><h2 id="d-awb"></h2><div class="detail-meta"><span id="d-status" class="badge"></span><span id="d-language"></span></div></div><a class="secondary compact" id="customer-link" target="_blank" rel="noopener noreferrer">Open customer chat</a></div>
+     <div class="tabs" role="tablist"><button role="tab" aria-selected="true" class="tab active" data-panel="conversation">Conversation</button><button role="tab" aria-selected="false" class="tab" data-panel="timeline">Event timeline</button><button role="tab" aria-selected="false" class="tab" data-panel="writes">TMS writes</button></div>
+     <div id="conversation-panel" class="tab-panel"><div class="conversation-note">Private details are redacted in this view. Customer replies appear automatically.</div><div id="messages" class="messages"></div><div class="takeover-bar"><span id="takeover-label">Agent is handling this conversation</span><button id="takeover" class="secondary compact">Take over</button></div><form id="operator-form" class="composer hidden"><input id="operator-text" autocomplete="off" maxlength="2000" placeholder="Reply as an operations teammate" aria-label="Operator message"><button class="primary" type="submit">Send</button></form></div>
+     <div id="timeline-panel" class="tab-panel hidden"><div class="conversation-note">A durable audit trail. Sensitive payloads are excluded.</div><ol id="timeline" class="timeline"></ol></div>
+     <div id="writes-panel" class="tab-panel hidden"><div class="conversation-note">Every retry uses the same persisted idempotency key.</div><div id="writes" class="writes"></div></div>
+    </div>
+   </section>
+  </section>
+  <footer class="page-footer"><span>Built for the messy last mile.</span><span>Delivery success and RTO rate require a completed delivery cohort.</span></footer>
+ </main>
+</div>
+<dialog id="login"><form id="login-form"><div class="eyebrow">RESTRICTED WORKSPACE</div><h2>Open the rescue desk</h2><p>Enter the operations token configured for this deployment.</p><label>Operations token<input type="password" id="token" autocomplete="current-password" required></label><p id="login-error" class="error-text" role="alert"></p><button class="primary" type="submit">Sign in</button></form></dialog>
+</body></html>

@@ -1,4 +1,7 @@
 const $=id=>document.getElementById(id),cid=location.hash.slice(1);
+// A pasted chat link can change only the fragment without loading a new page.
+// Reload so the visible conversation and message destination always agree.
+window.addEventListener('hashchange',()=>location.reload());
 let busy=false,lastId=0;
 const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;};
 function error(text){$('chat-error').textContent=text;$('chat-error').classList.toggle('hidden',!text);}

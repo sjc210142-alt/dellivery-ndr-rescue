@@ -5,9 +5,11 @@ names, addresses, pincodes, shipment IDs, API keys or conversation history.
 """
 import datetime as dt
 import json
+import math
 import os
 import re
 import urllib.request
+import unicodedata
 from .tms import NoRedirect
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -161,8 +163,13 @@ def extract_address(text, current=None):
 VOCAB = set("yes no confirm tomorrow today morning afternoon evening delivery deliver reschedule return cancel order ordered want not never did do don't didn't prepaid payment online refund discount human help stop unsubscribe address pincode landmark wrong unreachable available unavailable please kal parso subah shaam dopahar haan nahi chahiye kiya bhejo karo mujhe mera hai नहीं हाँ कल आज सुबह शाम दोपहर पता वापस चाहिए किया ஆர்டர் நாளை இன்று காலை மாலை மதியம் முகவரி வேண்டாம் ஆம் இல்லை".split())
 
 
+VOCAB.update("could we postpone later shift busy working missed retry attempt rather settle digitally digital pay money instead assistance teammate speak representative unable afford accept reject willing willing unwilling not never dont wont cannot please delivery package parcel this it i am to until would like need can you me".split())
+
 def project_for_llm(text):
-    tokens = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text.lower(), re.UNICODE)
+    # Keep Indic vowel marks with their letters; Python's \w alone drops them.
+    normalized = unicodedata.normalize("NFC", text.lower())
+    letters = "".join(ch if unicodedata.category(ch)[0] in ("L", "M") or ch == "'" else " " for ch in normalized)
+    tokens = letters.split()
     projected = []
     for token in tokens[:300]:
         value = token if token in VOCAB else "[REDACTED]"
@@ -177,25 +184,39 @@ class IntentModel:
         self.key, self.model = os.getenv("LLM_API_KEY", ""), os.getenv("LLM_MODEL", "")
         self.base = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
         self.enabled = bool(self.key and self.model)
+        if self.enabled and not self.base.startswith("https://"):
+            raise ValueError("LLM_BASE_URL must use HTTPS")
+        self.last_status = "not_called" if self.enabled else "disabled"
+        self.successful_calls = 0
 
     def classify(self, text):
         if not self.enabled:
             return None, {}
-        payload = {"model": self.model, "temperature": 0, "response_format": {"type": "json_object"},
+        projected = project_for_llm(text)
+        if not projected.replace("[REDACTED]", "").strip():
+            self.last_status = "no_safe_signal"
+            return None, {}
+        payload = {"model": self.model, "temperature": 0, "max_completion_tokens": 1024, "response_format": {"type": "json_object"},
                    "messages": [{"role": "system", "content":
                      "Classify delivery intent from a privacy-filtered token sequence. Removed spans are unknown. "
                      "Return JSON with intent (schedule,address,prepaid,return,human,unknown) and confidence 0..1. "
                      "Respect negation. Do not guess missing intent. No actions or customer replies."},
-                    {"role": "user", "content": project_for_llm(text)}]}
+                    {"role": "user", "content": projected}]}
         request = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(payload).encode(),
                   headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
         try:
-            with urllib.request.build_opener(NoRedirect).open(request, timeout=5) as response:
+            with urllib.request.build_opener(NoRedirect).open(request, timeout=15) as response:
                 result = json.loads(response.read(100_000))
             parsed = json.loads(result["choices"][0]["message"]["content"])
             intent = parsed.get("intent")
-            if intent not in {"schedule", "address", "prepaid", "return", "human", "unknown"} or float(parsed.get("confidence", 0)) < .9:
+            confidence = float(parsed.get("confidence", 0))
+            if intent not in {"schedule", "address", "prepaid", "return", "human", "unknown"} or not math.isfinite(confidence) or not .9 <= confidence <= 1:
                 intent = None
-            return intent, result.get("usage", {})
+            usage = result.get("usage", {})
+            safe_usage = {k: v for k,v in usage.items() if k in ("prompt_tokens","completion_tokens") and isinstance(v,int) and 0 <= v <= 1_000_000}
+            self.last_status = "accepted" if intent and intent != "unknown" else "abstained"
+            self.successful_calls += 1
+            return intent, safe_usage
         except Exception:
+            self.last_status = "provider_unavailable_or_invalid"
             return None, {}  # No exception payload logging: it may contain provider data.

@@ -57,20 +57,11 @@ class RateLimiter:
         self.store, self.interval, self.sleep, self.clock = store, interval, sleep, clock
 
     def acquire(self, tenant):
-        with self.store.connect() as db:
-            db.execute("BEGIN IMMEDIATE")
-            row = db.execute("SELECT next_at FROM rate_slots WHERE tenant=?", (tenant,)).fetchone()
-            now = self.clock()
-            when = max(now, row[0] if row else now)
-            db.execute("INSERT INTO rate_slots VALUES(?,?) ON CONFLICT(tenant) DO UPDATE SET next_at=excluded.next_at",
-                       (tenant, when + self.interval))
-        self.sleep(max(0, when - now))
+        when = self.store.reserve_rate_slot(tenant, self.clock(), self.interval)
+        self.sleep(max(0, when - self.clock()))
 
     def defer(self, tenant, delay):
-        with self.store.connect() as db:
-            db.execute("BEGIN IMMEDIATE")
-            db.execute("INSERT INTO rate_slots VALUES(?,?) ON CONFLICT(tenant) DO UPDATE SET next_at=MAX(next_at,excluded.next_at)",
-                       (tenant, self.clock() + delay))
+        self.store.reserve_rate_slot(tenant, self.clock(), delay, defer=True)
 
 
 def retry_after(headers):
@@ -210,7 +201,7 @@ class DemoTransport:
             elif action == "address":
                 shipment["address"] = payload
             elif action == "payment-mode":
-                shipment["payment_mode"] = "prepaid"
+                shipment["payment_mode"] = "PREPAID_PENDING"
             elif action == "rto":
                 shipment["status"] = "rto_confirmed"
             elif action == "opt-out":

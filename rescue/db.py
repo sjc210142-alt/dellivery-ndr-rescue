@@ -53,18 +53,31 @@ def encode(obj):
 class Store:
     def __init__(self, path):
         self.path = str(path)
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        self.postgres = self.path.startswith(("postgres://", "postgresql://"))
+        if not self.postgres:
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as conn:
-            conn.executescript(SCHEMA)
+            if self.postgres:
+                schema = SCHEMA.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "BIGSERIAL PRIMARY KEY").replace(" REAL", " DOUBLE PRECISION")
+                for statement in schema.split(";"):
+                    if statement.strip():
+                        conn.execute(statement)
+            else:
+                conn.executescript(SCHEMA)
 
     @contextlib.contextmanager
     def connect(self):
-        conn = sqlite3.connect(self.path, timeout=15)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.execute("PRAGMA foreign_keys=ON")
+        if self.postgres:
+            import psycopg
+            from psycopg.rows import dict_row
+            conn = psycopg.connect(self.path, row_factory=dict_row, connect_timeout=10)
+        else:
+            conn = sqlite3.connect(self.path, timeout=15)
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA foreign_keys=ON")
         try:
-            yield conn
+            yield PostgresConnection(conn) if self.postgres else conn
             conn.commit()
         except BaseException:
             conn.rollback()
@@ -103,3 +116,29 @@ class Store:
     def save(self, c):
         self.execute("UPDATE conversations SET language=?,status=?,state=?,updated=?,resolved_at=? WHERE id=?",
                      (c["language"], c["status"], encode(c["state"]), time.time(), c.get("resolved_at"), c["id"]))
+
+    def reserve_rate_slot(self, tenant, now, interval, defer=False):
+        with self.connect() as db:
+            if not self.postgres:
+                db.execute("BEGIN IMMEDIATE")
+            # Lock the existing tenant row before read-modify-write. The insert
+            # also serializes simultaneous first reservations on PostgreSQL.
+            db.execute("INSERT INTO rate_slots VALUES(?,?) ON CONFLICT(tenant) DO NOTHING", (tenant, 0))
+            row = db.execute("SELECT next_at FROM rate_slots WHERE tenant=?" + (" FOR UPDATE" if self.postgres else ""), (tenant,)).fetchone()
+            when = max(now, row["next_at"])
+            next_at = max(row["next_at"], now + interval) if defer else when + interval
+            db.execute("UPDATE rate_slots SET next_at=? WHERE tenant=?", (next_at, tenant))
+            return when
+
+
+class PostgresConnection:
+    """Bind the repository's static parameterized queries with psycopg syntax.
+
+    SQL templates are code-owned; customer data is always passed separately.
+    This is intentionally not a general SQL translation layer.
+    """
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, sql, args=()):
+        return self.connection.execute(sql.replace("?", "%s"), args)

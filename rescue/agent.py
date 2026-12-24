@@ -353,7 +353,7 @@ class Engine:
         with self.store.connect() as db:
             for index, step in enumerate(plan):
                 op_id = c["state"]["proposal_id"] + "-" + str(index)
-                db.execute("INSERT OR IGNORE INTO operations(id,conversation_id,action,payload,created) VALUES(?,?,?,?,?)",
+                db.execute("INSERT INTO operations(id,conversation_id,action,payload,created) VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
                            (op_id, c["id"], step["action"], encode(step["payload"]), time.time()))
             c["status"] = "applying"
             db.execute("UPDATE conversations SET status=?,state=?,updated=? WHERE id=?", (c["status"], encode(c["state"]), time.time(), c["id"]))
@@ -491,13 +491,15 @@ class Engine:
                 "delivery_success_rate": None, "rto_rate": None,
                 "definitions": {"rescued": "Re-attempt accepted by TMS, not verified delivery", "contacted": "First message enqueued in web chat, not delivery/read receipt", "rto_rate": "Requires a mature delivery cohort; not available from these actions"}}
 
-    def seed(self):
+    def seed(self, fresh=False):
         samples = [("DEMO1001", "UNREACHABLE", "en", "Northstar"), ("DEMO1002", "WRONG_ADDRESS", "ta", "Everyday"),
                    ("DEMO1003", "CUSTOMER_REFUSED", "hinglish", "Northstar"), ("DEMO1004", "NOT_ORDERED", "hi", "Everyday"),
                    ("DEMO1005", "UNREACHABLE", "ta", "Northstar"), ("DEMO1006", "ADDRESS_INCOMPLETE", "en", "Everyday")]
+        suffix = "-" + uuid.uuid4().hex[:8] if fresh else ""
         for awb, reason, lang, brand in samples:
+            awb += suffix
             data = {"awb": awb, "brand": brand, "language": lang, "status": "ndr_open",
                     "address": {"line1": "10 Example Street", "city": "Chennai", "pincode": "600095", "landmark": "Example library"},
                     "ndr": {"id": "event-"+awb, "awb": awb, "reason_code": reason, "language": lang, "brand_id": brand}, "timeline": []}
-            self.store.execute("INSERT OR IGNORE INTO demo_shipments VALUES(?,?)", (awb, encode(data)))
+            self.store.execute("INSERT INTO demo_shipments VALUES(?,?) ON CONFLICT(awb) DO NOTHING", (awb, encode(data)))
             self.start(awb, "demo-key")

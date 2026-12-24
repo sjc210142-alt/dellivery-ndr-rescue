@@ -35,6 +35,7 @@ class Application:
     def __init__(self, engine, enable_eval=False, ops_token=""):
         self.engine, self.store = engine, engine.store
         self.enable_eval, self.ops_token = enable_eval, ops_token
+        self.demo_app = None
         self.sessions = {}
         self.session_lock = threading.Lock()
         self.poll_lock = threading.Lock()
@@ -57,6 +58,9 @@ class Application:
             return False
 
     def __call__(self, env, start_response):
+        path = env.get("PATH_INFO", "/")
+        if self.demo_app and (path == "/demo" or path.startswith("/demo/")):
+            return self.demo_app(dict(env, PATH_INFO=path[5:] or "/"), start_response)
         response_headers = [("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer"),
                             ("Cache-Control", "no-store"), ("X-Frame-Options", "DENY"),
                             ("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")]
@@ -119,7 +123,9 @@ class Application:
         if path == "/healthz" and method == "GET":
             self.store.one("SELECT 1 AS ok")
             return 200, {"ok": True, "mode": "demo" if self.engine.demo else "sandbox", "eval_enabled": self.enable_eval,
-                         "intent_mode": "llm_assisted" if self.engine.model.enabled else "deterministic_baseline"}, []
+                         "intent_mode": "llm_assisted" if self.engine.model.enabled else "deterministic_baseline",
+                         "model_status": getattr(self.engine.model, "last_status", "disabled"),
+                         "model_successful_calls": getattr(self.engine.model, "successful_calls", 0)}, []
         if path == "/api/session" and method == "POST":
             token = body.get("token", "")
             if not isinstance(token, str) or not self.ops_token or not hmac.compare_digest(token, self.ops_token):
@@ -170,6 +176,13 @@ class Application:
                     rows = [r for r in rows if needle in (r["awb"] + " " + r["brand"] + " " + r["reason"]).lower()]
                 return 200, {"items": rows}, []
             if path == "/api/ops/poll" and method == "POST":
+                if self.engine.demo:
+                    with self.poll_lock:
+                        if self.store.one("SELECT COUNT(*) AS n FROM conversations")["n"] >= 1200:
+                            raise InputError("demo_capacity_reached", 409)
+                        self.engine.seed(fresh=True)
+                        self.jobs["last_import_count"] = 6
+                    return 200, {"polling": False, "created": 6}, []
                 key = os.getenv("TMS_API_KEY", "") if not self.engine.demo else "demo-key"
                 if not key:
                     raise InputError("deployment_tms_key_missing", 409)
@@ -225,13 +238,22 @@ def build_app():
     token = os.getenv("OPS_TOKEN", "")
     if not demo and len(token) < 24:
         raise RuntimeError("Set OPS_TOKEN to at least 24 random characters in sandbox mode")
-    store = Store(os.getenv("DB_PATH", "data/rescue.sqlite3"))
+    database_url = os.getenv("DATABASE_URL", "")
+    if os.getenv("RENDER") and not demo and not database_url and not os.getenv("ALLOW_PERSISTENT_SQLITE"):
+        raise RuntimeError("Configure DATABASE_URL for durable hosting, or explicitly confirm a persistent SQLite disk")
+    store = Store(database_url or os.getenv("DB_PATH", "data/rescue.sqlite3"))
     engine = Engine(store, demo=demo)
     if demo:
         engine.seed()
     elif os.getenv("TMS_API_KEY"):
         engine.client(os.environ["TMS_API_KEY"])
     app = Application(engine, os.getenv("ENABLE_EVAL", "false").lower() == "true", token)
+    if not demo and os.getenv("ENABLE_PUBLIC_DEMO", "false").lower() == "true":
+        class RulesOnly:
+            enabled = False
+        demo_engine = Engine(Store(os.getenv("DEMO_DB_PATH", "/tmp/ndr-public-demo.sqlite3")), demo=True, model=RulesOnly())
+        demo_engine.seed()
+        app.demo_app = Application(demo_engine, enable_eval=False)
     return app
 
 
@@ -241,6 +263,8 @@ def start_worker(app):
         while not stop.is_set():
             try:
                 app.engine.tick()
+                if app.demo_app:
+                    app.demo_app.engine.tick()
             except TmsError as error:
                 app.jobs["last_error"] = error.code
             except Exception:
